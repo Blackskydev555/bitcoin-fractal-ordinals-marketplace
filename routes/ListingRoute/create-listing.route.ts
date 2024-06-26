@@ -8,12 +8,6 @@ import { getInscriptionInfo } from "../../utils/unisat.api";
 
 Bitcoin.initEccLib(ecc);
 
-interface IUtxo {
-  txid: string;
-  vout: number;
-  value: number;
-}
-
 //create a new instance of the express router
 const ListingRouter = Router();
 
@@ -36,7 +30,7 @@ ListingRouter.post(
       // Validate Form Inputs
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
-        return res.status(400).json({ error: errors.array() });
+        return res.status(500).json({ error: errors.array() });
       }
       // Getting parameter from request
       const {
